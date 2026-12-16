@@ -297,6 +297,6 @@ TSWLatexianTemp*
 
 sobCL_*.tex
 output/*
-letter/*
+letters/*
 cover_letters/*
 .venv

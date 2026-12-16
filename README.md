@@ -1,25 +1,73 @@
 # Staffan Björnson CV
-Hi my name is Staffan and this is my CV. I'm a test automaton specialist from
-Sweden. Feel free to download my CV as a PDF or the whole code in LaTex. 
 
-## The Class 
-If you want to use the class for your own CV it's perfectly fine. For now the
-Makefile is setup so it looks for a sobCV file but it's quite easy to change
-for your purposes.
+This repository contains the English and Swedish versions of Staffan
+Björnson's CV, together with a reusable cover-letter template.
 
-Sincerely Staffan
+## Repository structure
+
+- `sobCV.tex` - English CV source
+- `sobCV_sv.tex` - Swedish CV source
+- `sobCV.cls` - CV document class
+- `sobLetter.cls` - cover-letter document class
+- `cover_letter_template.tex` - tracked template for new applications
+- `letters/` - local, Git-ignored cover-letter drafts
+- `cover_letters/` - local, Git-ignored generated cover-letter PDFs
+- `output/` - local LaTeX build files and PDFs
+
+The root-level CV PDFs are published artifacts. The source documents use
+`sobCV.cls`, while cover letters use `sobLetter.cls` for the same typography,
+colors, spacing, contact information, and social links.
+
+## Creating a cover-letter draft
+
+Create a draft by passing the company name to `make`:
+
+```bash
+make letter COMPANY="Company Name"
+```
+
+This creates a file such as `letters/company-name.tex`. Rewrite that file for
+the specific job application. Drafts are intentionally ignored by Git. Since
+the drafts are LaTeX files, escape special characters in the text, for example
+write `\&` instead of `&`.
 
 ## Building
-To build the CV you need to have a LaTeX distribution installed (TexLive). If
-you have one installed you can run the following command to build the CV.
+
+Install a TeX Live distribution, then build both CVs and all existing cover
+letters:
 
 ```bash
 make
 ```
 
-## Dependencies
-The following packages are needed to build the CV. This is for Ubuntu/Debian.
+The CV PDFs are copied to the repository root. Cover-letter PDFs are written
+to `cover_letters/` with names such as
+`Staffan Bjornson CL - company-name.pdf`.
 
-* texlive-latex-recommended
-* texlive-latex-extra 
-* texlive-fonts-extra
+To use a specific compiler:
+
+```bash
+PDFLATEX=/path/to/pdflatex make
+```
+
+To clean LaTeX auxiliary files:
+
+```bash
+make clean
+```
+
+To rebuild automatically when source files change:
+
+```bash
+make watch
+```
+
+## Dependencies
+
+On Ubuntu/Debian, install the LaTeX packages used by the classes:
+
+```bash
+sudo apt install texlive-latex-recommended texlive-latex-extra texlive-fonts-extra
+```
+
+`make watch` additionally requires `inotifywait` from `inotify-tools`.
